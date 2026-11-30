@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- frosted body -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="@color/glass_fill_top"
+                android:centerColor="@color/glass_fill_mid"
+                android:endColor="@color/glass_fill_bottom"
+                android:type="linear" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/glass_stroke" />
+        </shape>
+    </item>
+    <!-- diagonal light refraction across the surface -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:angle="315"
+                android:startColor="#00FFFFFF"
+                android:centerColor="#26FFFFFF"
+                android:endColor="#00FFFFFF"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- specular edge the material catches at the top -->
+    <item
+        android:height="1dp"
+        android:left="30dp"
+        android:right="30dp"
+        android:top="1dp"
+        android:gravity="top">
+        <shape android:shape="rectangle">
+            <corners android:radius="1dp" />
+            <gradient
+                android:angle="0"
+                android:centerColor="@color/glass_specular"
+                android:endColor="#00FFFFFF"
+                android:startColor="#00FFFFFF"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

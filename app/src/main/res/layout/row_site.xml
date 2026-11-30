@@ -2,29 +2,33 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="8dp"
-    android:background="@drawable/bg_card"
+    android:layout_marginTop="10dp"
+    android:background="@drawable/bg_glass_card"
     android:clickable="true"
     android:focusable="true"
+    android:foreground="@drawable/ripple_card"
     android:gravity="center_vertical"
-    android:minHeight="64dp"
+    android:minHeight="72dp"
     android:orientation="horizontal"
-    android:padding="12dp">
+    android:paddingStart="14dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="14dp">
 
     <TextView
         android:id="@+id/row_monogram"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
         android:gravity="center"
         android:includeFontPadding="false"
         android:textColor="#FFFFFFFF"
-        android:textSize="15sp"
+        android:textSize="16sp"
         android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="14dp"
+        android:layout_marginStart="16dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -32,21 +36,21 @@
             android:id="@+id/row_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp" />
+            android:textAppearance="@style/TextAppearance.OpenPickup.RowTitle" />
 
         <TextView
             android:id="@+id/row_hint"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/text_tertiary"
-            android:textSize="12sp" />
+            android:layout_marginTop="3dp"
+            android:textAppearance="@style/TextAppearance.OpenPickup.Caption" />
     </LinearLayout>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:alpha="0.55"
         android:text="›"
-        android:textColor="@color/text_tertiary"
+        android:textColor="@color/text_secondary"
         android:textSize="20sp" />
 </LinearLayout>

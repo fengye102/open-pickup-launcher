@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.OpenPickup" parent="@android:style/Theme.DeviceDefault.NoActionBar">
-        <item name="android:windowBackground">#FF121412</item>
-        <item name="android:statusBarColor">#FF121412</item>
-        <item name="android:navigationBarColor">#FF121412</item>
+        <item name="android:windowBackground">@color/mesh_base</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 </resources>

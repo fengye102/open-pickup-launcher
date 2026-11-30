@@ -14,6 +14,7 @@ public final class SettingsActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_settings);
+        Ui.applyReadingColumn(findViewById(R.id.scroll));
 
         RadioGroup group = findViewById(R.id.mode_group);
         final RadioButton auto = findViewById(R.id.mode_auto);

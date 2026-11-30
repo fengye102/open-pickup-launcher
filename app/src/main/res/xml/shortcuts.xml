@@ -2,7 +2,7 @@
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
         android:enabled="true"
-        android:icon="@drawable/ic_launcher_foreground"
+        android:icon="@drawable/ic_shortcut"
         android:shortcutId="cainiao"
         android:shortcutLongLabel="@string/app_name"
         android:shortcutShortLabel="@string/app_name">
@@ -15,7 +15,7 @@
     </shortcut>
     <shortcut
         android:enabled="true"
-        android:icon="@drawable/ic_launcher_foreground"
+        android:icon="@drawable/ic_shortcut"
         android:shortcutId="taobao"
         android:shortcutLongLabel="@string/app_name"
         android:shortcutShortLabel="@string/app_name">
@@ -28,7 +28,7 @@
     </shortcut>
     <shortcut
         android:enabled="true"
-        android:icon="@drawable/ic_launcher_foreground"
+        android:icon="@drawable/ic_shortcut"
         android:shortcutId="pinduoduo"
         android:shortcutLongLabel="@string/app_name"
         android:shortcutShortLabel="@string/app_name">

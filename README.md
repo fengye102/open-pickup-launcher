@@ -24,6 +24,19 @@
 | 可构建 | `scripts/build.py` 直接用 aapt2 / javac / d8 / apksigner，不依赖 Gradle |
 | 可审计 | 全部逻辑集中在 `Router`（约 150 行），有日志、有环境自检 |
 
+## 视觉
+
+**Liquid Glass 风格**：四层材质（网格柔光背景 → 磨砂玻璃体 → 斜向折射 → 镜面顶边），
+卡片能透出背景颜色，按下有 0.97 缩放回弹；亮/暗双主题各有一套 token，
+平板与横屏自动收窄到 560dp 阅读列。
+
+| 亮色 | 暗色 |
+| --- | --- |
+| ![light](docs/screenshots/home-light.png) | ![dark](docs/screenshots/home-dark.png) |
+
+材质无关模糊：不依赖 API 31 的 `RenderEffect`，API 26 上效果一致；
+像素级验收脚本见 `scripts/check-visuals.py`，规范见 [docs/VISUAL.md](docs/VISUAL.md)。
+
 ## 功能
 
 - **取件码**：菜鸟身份码、淘宝取件码、拼多多身份码、京东订单、小红书待取

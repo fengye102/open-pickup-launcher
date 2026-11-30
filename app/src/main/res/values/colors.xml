@@ -1,11 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#FFF7F8F4</color>
+    <!-- backdrop: soft mesh, light. saturated enough to show through the glass -->
+    <color name="mesh_base">#FFE8F0EA</color>
+    <color name="mesh_blob_1">#8C6FD3A4</color>
+    <color name="mesh_blob_2">#7A6FA8FF</color>
+    <color name="mesh_blob_3">#66FFB27A</color>
+    <color name="mesh_blob_4">#669C7BFF</color>
+
+    <!-- glass material: translucent, never opaque -->
+    <color name="glass_fill_top">#8CFFFFFF</color>
+    <color name="glass_fill_mid">#40FFFFFF</color>
+    <color name="glass_fill_bottom">#14FFFFFF</color>
+    <color name="glass_stroke">#B8FFFFFF</color>
+    <color name="glass_specular">#FFFFFFFF</color>
+    <color name="glass_shadow">#1F0F2A1E</color>
+
+    <color name="pill_fill_top">#B3FFFFFF</color>
+    <color name="pill_fill_bottom">#5CFFFFFF</color>
+    <color name="pill_stroke">#D9FFFFFF</color>
+
+    <color name="text_primary">#FF10201A</color>
+    <color name="text_secondary">#FF44524A</color>
+    <color name="text_tertiary">#FF6E7A72</color>
+    <color name="text_on_accent">#FFFFFFFF</color>
+
+    <color name="accent">#FF2F6B4F</color>
+    <color name="accent_soft">#332F6B4F</color>
+    <color name="ripple">#332F6B4F</color>
+
     <color name="card">#FFFFFFFF</color>
     <color name="card_stroke">#14000000</color>
-    <color name="text_primary">#FF1B1D1B</color>
-    <color name="text_secondary">#FF5B605B</color>
-    <color name="text_tertiary">#FF8A8F8A</color>
-    <color name="accent">#FF2F6B4F</color>
+    <color name="bg">#FFE8F0EA</color>
     <color name="ic_launcher_background">#FF2F6B4F</color>
 </resources>

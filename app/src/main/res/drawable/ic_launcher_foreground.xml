@@ -1,16 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- specular arc, the liquid-glass glint -->
+    <path
+        android:pathData="M18,34a44,44 0 0,1 72,0"
+        android:strokeColor="#40FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+
+    <!-- bag body -->
+    <path android:pathData="M34,50h40a4,4 0 0,1 3.9,4.8l-4.2,22.4a6,6 0 0,1 -5.9,4.8h-27.6a6,6 0 0,1 -5.9,-4.8l-4.2,-22.4a4,4 0 0,1 3.9,-4.8z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="34"
+                android:startY="50"
+                android:endX="74"
+                android:endY="82"
+                android:startColor="#FFFFFFFF"
+                android:endColor="#D9FFFFFF" />
+        </aapt:attr>
+    </path>
+
+    <!-- handle -->
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M34,40h40l-4,30a4,4 0 0,1 -4,3.5h-24a4,4 0 0,1 -4,-3.5z" />
+        android:pathData="M46,50v-5a8,8 0 0,1 16,0v5h-5.4v-5a2.6,2.6 0 0,0 -5.2,0v5z" />
+
+    <!-- pickup mark inside the bag -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M46,40v-3a8,8 0 0,1 16,0v3h-5v-3a3,3 0 0,0 -6,0v3z" />
+        android:fillColor="#FF2B6B4D"
+        android:pathData="M51,62h6v14h-6z" />
     <path
-        android:fillColor="#FF2F6B4F"
-        android:pathData="M50,52h8v14h-8z" />
+        android:fillColor="#FF2B6B4D"
+        android:pathData="M50.4,66.6h7.2v5h-7.2z" />
 </vector>

@@ -4,6 +4,7 @@ build/
 *.aab
 *.idsig
 *.keystore
+.keys/
 !scripts/debug.keystore.example
 
 # local toolchain

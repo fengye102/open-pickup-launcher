@@ -44,6 +44,7 @@ public final class HomeActivity extends Activity {
         }
         setContentView(R.layout.activity_home);
         list = findViewById(R.id.site_list);
+        Ui.applyReadingColumn(findViewById(R.id.scroll));
         findViewById(R.id.btn_settings).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -111,7 +112,8 @@ public final class HomeActivity extends Activity {
                 continue;
             }
             TextView header = (TextView) inflater.inflate(R.layout.row_header, list, false);
-            header.setText("pickup".equals(group) ? R.string.group_pickup : R.string.group_pending);
+            String name = getString("pickup".equals(group) ? R.string.group_pickup : R.string.group_pending);
+            header.setText(name + "  ·  " + sites.size());
             list.addView(header);
             for (Site site : sites) {
                 list.addView(buildRow(inflater, site, mode));
@@ -133,6 +135,7 @@ public final class HomeActivity extends Activity {
         badge.setText(site.monogram);
         title.setText(site.label);
         hint.setText(site.hint);
+        Ui.liquidPress(row);
         row.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mesh_base">#FF07090A</color>
+    <color name="mesh_blob_1">#1A2FA97A</color>
+    <color name="mesh_blob_2">#1A3F6FC0</color>
+    <color name="mesh_blob_3">#16508C58</color>
+    <color name="mesh_blob_4">#165A3F9C</color>
+
+    <color name="glass_fill_top">#30FFFFFF</color>
+    <color name="glass_fill_mid">#1FFFFFFF</color>
+    <color name="glass_fill_bottom">#14FFFFFF</color>
+    <color name="glass_stroke">#4DFFFFFF</color>
+    <color name="glass_specular">#8CFFFFFF</color>
+    <color name="glass_shadow">#4D000000</color>
+
+    <color name="pill_fill_top">#2BFFFFFF</color>
+    <color name="pill_fill_bottom">#17FFFFFF</color>
+    <color name="pill_stroke">#4DFFFFFF</color>
+
+    <color name="text_primary">#FFF2F5F1</color>
+    <color name="text_secondary">#FFBCC6BE</color>
+    <color name="text_tertiary">#FF8A938B</color>
+    <color name="text_on_accent">#FFFFFFFF</color>
+
+    <color name="accent">#FF6FD3A4</color>
+    <color name="accent_soft">#336FD3A4</color>
+    <color name="ripple">#40FFFFFF</color>
+
+    <color name="card">#FF1A1F1B</color>
+    <color name="card_stroke">#22FFFFFF</color>
+    <color name="bg">#FF0A0D0C</color>
+    <color name="ic_launcher_background">#FF123D2B</color>
+</resources>

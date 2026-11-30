@@ -159,7 +159,8 @@ def main() -> int:
         return 0
 
     log("[6/6] sign")
-    keystore = Path(args.keystore) if args.keystore else out / "openpickup-debug.keystore"
+    keystore = Path(args.keystore) if args.keystore else ROOT / ".keys" / "openpickup-debug.keystore"
+    keystore.parent.mkdir(parents=True, exist_ok=True)
     if not keystore.exists():
         log("  generating debug keystore " + keystore.name)
         run([keytool, "-genkeypair", "-keystore", str(keystore), "-alias", "openpickup",
