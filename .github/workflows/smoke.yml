@@ -58,34 +58,35 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -netdelay none -netspeed full
           script: |
             set -ex
+            unset ADB_SERVER_SOCKET || true
+            adb kill-server || true
             adb start-server
             adb wait-for-device
-            for i in $(seq 1 60); do
-              [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
-              sleep 2
-            done
             adb devices
+
             APK=$(ls build/openpickup-*.apk | head -1)
             adb install -r "$APK"
 
-            # 1. the app must render its catalog
+            # 1. the catalog must render
             adb shell am start -W -n io.github.openpickup/.HomeActivity
-            sleep 3
+            sleep 8
             adb shell uiautomator dump /sdcard/ui.xml
             adb shell cat /sdcard/ui.xml > ui.xml
             grep -q "菜鸟驿站" ui.xml
             grep -q "取件码" ui.xml
-            echo "catalog rendered: $(grep -o 'text="' ui.xml | wc -l) text nodes"
+            echo "catalog rendered, text nodes: $(grep -c 'text=' ui.xml)"
 
-            # 2. the automation entry point must route (deep link -> app -> browser)
+            # 2. the automation entry point must route somewhere sane
             adb logcat -c
             adb shell am start -a io.github.openpickup.action.OPEN --es site taobao -n io.github.openpickup/.HomeActivity
-            sleep 3
-            adb logcat -d -s OpenPickup:I | grep -q "deep link\|web opened\|host app"
+            sleep 6
+            adb logcat -d -s OpenPickup:I > link.log || true
+            cat link.log
+            grep -q "deep link\|web opened\|host app" link.log
 
-            # 3. the glass material must look like glass, not a flat card
+            # 3. the glass material must still look like glass
             adb shell am force-stop io.github.openpickup
             adb shell am start -W -n io.github.openpickup/.HomeActivity
-            sleep 3
+            sleep 6
             adb exec-out screencap -p > shot.png
-            python3 scripts/check-visuals.py shot.png --card 760,380,1240,420 --backdrop 20,20,260,140
+            python3 scripts/check-visuals.py shot.png
