@@ -19,3 +19,6 @@ compiled/
 *.iml
 .gradle/
 .DS_Store
+
+# stray dir created by some build-tools .bat on Windows
+%SystemDrive%/
