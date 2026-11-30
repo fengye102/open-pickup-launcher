@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.1
+
+CI 上线。
+
+- `.github/workflows/build.yml`：push / PR 构建 + 签名校验 + 上传 artifact；`v*` tag 额外自动创建 Release 并挂 APK
+- 可用 `KEYSTORE_B64` secret 固定签名密钥，保证覆盖升级不换签
+- `.github/workflows/smoke.yml`：手动触发的模拟器冒烟（渲染断言 + 自动化入口断言 + 玻璃材质像素验收），best-effort 不拦发版
+- README 增加徽章与发版手册
+
 ## 1.3.0
 
 参考同类开源项目（[MashiroJKB/pickupcode](https://github.com/MashiroJKB/pickupcode)）的产品思路，补了三个实用能力。
