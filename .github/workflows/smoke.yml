@@ -35,15 +35,25 @@ jobs:
       - name: Build APK
         run: python3 scripts/build.py --sdk "$ANDROID_SDK_ROOT" --version-name 0.0.0-smoke --version-code 1
 
+      - name: Enable KVM
+        run: |
+          ls -l /dev/kvm || true
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
       - name: Pillow for the pixel check
         run: python3 -m pip install --quiet pillow
 
       - name: Boot emulator and run the smoke test
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 33
+          target: aosp_atd
           arch: x86_64
-          target: default
+          emulator-boot-timeout: 900
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -netdelay none -netspeed full
           script: |
