@@ -3,11 +3,16 @@ package io.github.openpickup;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 /** Single source of truth for user settings. No network, no analytics. */
 public final class Prefs {
 
     private static final String FILE = "openpickup_settings";
     private static final String KEY_MODE = "route_mode";
+    private static final String KEY_FAVORITES = "favorites";
+    private static final String KEY_IMPORTED = "imported_sites";
 
     private Prefs() {
     }
@@ -22,5 +27,33 @@ public final class Prefs {
 
     public static void setMode(Context context, RouteMode mode) {
         sp(context).edit().putString(KEY_MODE, mode.key()).apply();
+    }
+
+    /** Favourite site ids, shown first inside their group. */
+    public static Set<String> favorites(Context context) {
+        Set<String> stored = sp(context).getStringSet(KEY_FAVORITES, null);
+        // always hand out a mutable copy: the caller toggles this set
+        return stored == null ? new LinkedHashSet<String>() : new LinkedHashSet<String>(stored);
+    }
+
+    public static boolean isFavorite(Context context, String siteId) {
+        return favorites(context).contains(siteId);
+    }
+
+    public static void toggleFavorite(Context context, String siteId) {
+        Set<String> next = favorites(context);
+        if (!next.remove(siteId)) {
+            next.add(siteId);
+        }
+        sp(context).edit().putStringSet(KEY_FAVORITES, next).apply();
+    }
+
+    /** Catalog entries imported from a shared token; they live on top of the asset catalog. */
+    public static String importedCatalog(Context context) {
+        return sp(context).getString(KEY_IMPORTED, null);
+    }
+
+    public static void setImportedCatalog(Context context, String json) {
+        sp(context).edit().putString(KEY_IMPORTED, json).apply();
     }
 }

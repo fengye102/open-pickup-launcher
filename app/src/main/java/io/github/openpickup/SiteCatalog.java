@@ -49,6 +49,11 @@ public final class SiteCatalog {
         return cached;
     }
 
+    /** Drops the in-memory catalog so imported sites show up immediately. */
+    public static synchronized void invalidate() {
+        cached = null;
+    }
+
     private static SiteCatalog load(Context context) {
         String json = readAsset(context);
         List<Site> parsed = parseQuietly(json);
@@ -56,8 +61,37 @@ public final class SiteCatalog {
             Log.w(TAG, "asset " + ASSET + " unusable, using built-in fallback");
             parsed = parseQuietly(FALLBACK_JSON);
         }
-        Log.i(TAG, "catalog loaded: " + parsed.size() + " sites");
-        return new SiteCatalog(parsed);
+        List<Site> merged = mergeImported(context, parsed);
+        Log.i(TAG, "catalog loaded: " + merged.size() + " sites");
+        return new SiteCatalog(merged);
+    }
+
+    /** Imported entries overwrite asset entries with the same id, new ids are appended. */
+    private static List<Site> mergeImported(Context context, List<Site> base) {
+        String imported = Prefs.importedCatalog(context);
+        if (imported == null || imported.trim().isEmpty()) {
+            return base;
+        }
+        List<Site> extra = parseQuietly(imported);
+        if (extra.isEmpty()) {
+            return base;
+        }
+        List<Site> merged = new ArrayList<Site>(base);
+        for (Site site : extra) {
+            int index = -1;
+            for (int i = 0; i < merged.size(); i++) {
+                if (merged.get(i).id.equals(site.id)) {
+                    index = i;
+                    break;
+                }
+            }
+            if (index >= 0) {
+                merged.set(index, site);
+            } else {
+                merged.add(site);
+            }
+        }
+        return merged;
     }
 
     private static String readAsset(Context context) {

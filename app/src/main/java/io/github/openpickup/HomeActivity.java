@@ -107,7 +107,7 @@ public final class HomeActivity extends Activity {
         LayoutInflater inflater = LayoutInflater.from(this);
         RouteMode mode = Prefs.mode(this);
         for (String group : new String[]{"pickup", "pending"}) {
-            List<Site> sites = catalog.group(group);
+            List<Site> sites = preferFavorites(catalog.group(group));
             if (sites.isEmpty()) {
                 continue;
             }
@@ -135,6 +135,8 @@ public final class HomeActivity extends Activity {
         badge.setText(site.monogram);
         title.setText(site.label);
         hint.setText(site.hint);
+        row.findViewById(R.id.row_star).setVisibility(
+                Prefs.isFavorite(this, site.id) ? View.VISIBLE : View.GONE);
         Ui.liquidPress(row);
         row.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -151,11 +153,62 @@ public final class HomeActivity extends Activity {
         row.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
-                showTargetPicker(site);
+                showRowMenu(site);
                 return true;
             }
         });
         return row;
+    }
+
+    /** Favourites float to the top of their group, order otherwise untouched. */
+    private List<Site> preferFavorites(List<Site> sites) {
+        List<Site> pinned = new ArrayList<Site>();
+        List<Site> rest = new ArrayList<Site>();
+        for (Site site : sites) {
+            (Prefs.isFavorite(this, site.id) ? pinned : rest).add(site);
+        }
+        pinned.addAll(rest);
+        return pinned;
+    }
+
+    /** Long press: favourite it, inspect targets, or grab the raw link. */
+    private void showRowMenu(final Site site) {
+        final boolean favorite = Prefs.isFavorite(this, site.id);
+        final String[] actions = {
+                getString(favorite ? R.string.menu_unfavorite : R.string.menu_favorite),
+                getString(R.string.menu_pick_target),
+                getString(R.string.menu_copy_link)};
+        new AlertDialog.Builder(this)
+                .setTitle(site.label)
+                .setItems(actions, new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int which) {
+                        if (which == 0) {
+                            Prefs.toggleFavorite(HomeActivity.this, site.id);
+                            render();
+                        } else if (which == 1) {
+                            showTargetPicker(site);
+                        } else {
+                            copyFirstLink(site);
+                        }
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void copyFirstLink(Site site) {
+        String link = site.deepLinks.isEmpty() ? site.web : site.deepLinks.get(0);
+        if (link == null || link.isEmpty()) {
+            Toast.makeText(this, R.string.toast_no_link, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        android.content.ClipboardManager clipboard =
+                (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        if (clipboard != null) {
+            clipboard.setPrimaryClip(android.content.ClipData.newPlainText(site.label, link));
+            Toast.makeText(this, R.string.toast_copied, Toast.LENGTH_SHORT).show();
+        }
     }
 
     /** Long press: pick one specific target, e.g. to debug a new deep link. */

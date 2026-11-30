@@ -36,4 +36,20 @@
     <string name="about_title">About</string>
     <string name="about_body">Version %1$s · %2$d sites
 No permissions, no network, no telemetry. Catalog lives in assets/sites.json.</string>
+
+    <string name="menu_favorite">Pin to top</string>
+    <string name="menu_unfavorite">Unpin</string>
+    <string name="menu_pick_target">Pick a target…</string>
+    <string name="menu_copy_link">Copy link</string>
+    <string name="toast_copied">Link copied</string>
+    <string name="toast_no_link">Nothing to copy</string>
+
+    <string name="share_title">Site token</string>
+    <string name="share_hint">Export the catalog as one token, send it to a friend, paste it here to import. Plain text, nothing uploaded.</string>
+    <string name="share_export">Export</string>
+    <string name="share_import">Import</string>
+    <string name="share_exported">Copied: %1$d sites</string>
+    <string name="share_imported">Imported %1$d sites (%2$d total)</string>
+    <string name="share_invalid">No valid site token in the clipboard</string>
+    <string name="share_current">%1$d sites in total, %2$d imported</string>
 </resources>

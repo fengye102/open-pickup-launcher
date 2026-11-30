@@ -17,7 +17,9 @@ import java.util.List;
 public final class PickupWidgetProvider extends AppWidgetProvider {
 
     private static final int[] SLOTS = {R.id.widget_slot_1, R.id.widget_slot_2,
-            R.id.widget_slot_3, R.id.widget_slot_4};
+            R.id.widget_slot_3, R.id.widget_slot_4,
+            R.id.widget_slot_5, R.id.widget_slot_6,
+            R.id.widget_slot_7, R.id.widget_slot_8};
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] appWidgetIds) {

@@ -2,39 +2,47 @@ package io.github.openpickup;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Shader;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 
 /**
- * The "liquid glass" backdrop: four soft colour blobs drifting very slowly under
- * a top light source. Glass cards above it pick up these colours through their
- * translucency, which is what sells the frosted material look.
+ * The "liquid glass" backdrop.
  *
- * <p>No wallpaper access, no permissions, no bitmaps: four {@link RadialGradient}
- * shaders moved with a matrix, so a frame costs a handful of draw calls.
+ * <p>The radial gradients are rasterised <b>once</b> into an off-screen bitmap
+ * at half resolution; the drift animation then only translates that bitmap.
+ * Repainting a mesh by re-shading four gradients every frame is what makes
+ * glass UIs feel heavy on 120 Hz panels, so we skip it: per frame this view
+ * costs one {@code drawBitmap}.
  */
 public final class MeshBackdropView extends View {
 
     private static final int BLOB_COUNT = 4;
+    /** Extra area rendered around the view so translation never reveals an edge. */
+    private static final float BLEED = 1.18f;
     private static final long DRIFT_PERIOD_MS = 26000L;
-    private static final float DRIFT_AMPLITUDE = 0.06f;
+    private static final long FRAME_INTERVAL_MS = 66L; // ~15 fps is plenty for a slow drift
 
-    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint meshPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final Paint sheenPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final RadialGradient[] blobs = new RadialGradient[BLOB_COUNT];
-    private final Matrix matrix = new Matrix();
+    private final Matrix transform = new Matrix();
+    private final Rect src = new Rect();
+    private final RectF dst = new RectF();
     private final float[] centerX = new float[BLOB_COUNT];
     private final float[] centerY = new float[BLOB_COUNT];
     private final float[] phase = {0f, 1.7f, 3.1f, 4.6f};
     private final float[] spread = {1.15f, 1.00f, 0.88f, 1.05f};
 
+    private Bitmap mesh;
     private int baseColor;
     private float progress;
     private ValueAnimator drift;
@@ -51,54 +59,72 @@ public final class MeshBackdropView extends View {
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        float radius = Math.max(w, h) * 0.85f;
+        recycleMesh();
+        if (w <= 0 || h <= 0) {
+            return;
+        }
+        int fullW = Math.round(w * BLEED);
+        int fullH = Math.round(h * BLEED);
+        int bmpW = Math.max(1, fullW / 2);
+        int bmpH = Math.max(1, fullH / 2);
+        mesh = Bitmap.createBitmap(bmpW, bmpH, Bitmap.Config.ARGB_8888);
+
+        Canvas canvas = new Canvas(mesh);
+        canvas.scale(bmpW / (float) fullW, bmpH / (float) fullH);
+        rasterise(canvas, fullW, fullH);
+
+        sheenPaint.setShader(new LinearGradient(0f, 0f, w * 0.42f, h * 0.65f,
+                new int[]{0x1AFFFFFF, 0x00FFFFFF}, null, Shader.TileMode.CLAMP));
+    }
+
+    /** One-off shading pass; never runs during the drift animation. */
+    private void rasterise(Canvas canvas, int fullW, int fullH) {
+        canvas.drawColor(baseColor);
+        float radius = Math.max(fullW, fullH) * 0.85f;
         int[] colors = {
                 getResources().getColor(R.color.mesh_blob_1, getContext().getTheme()),
                 getResources().getColor(R.color.mesh_blob_2, getContext().getTheme()),
                 getResources().getColor(R.color.mesh_blob_3, getContext().getTheme()),
                 getResources().getColor(R.color.mesh_blob_4, getContext().getTheme())};
-        for (int i = 0; i < BLOB_COUNT; i++) {
-            // shader is built at the origin and moved with a matrix every frame
-            blobs[i] = new RadialGradient(0f, 0f, radius * spread[i], colors[i], 0x00FFFFFF,
-                    Shader.TileMode.CLAMP);
-        }
-        centerX[0] = w * 0.18f;
-        centerY[0] = h * 0.12f;
-        centerX[1] = w * 0.92f;
-        centerY[1] = h * 0.28f;
-        centerX[2] = w * 0.24f;
-        centerY[2] = h * 0.80f;
-        centerX[3] = w * 0.85f;
-        centerY[3] = h * 0.94f;
+        float[][] anchors = {
+                {0.18f, 0.12f}, {0.92f, 0.28f}, {0.24f, 0.80f}, {0.85f, 0.94f}};
 
-        sheenPaint.setShader(new LinearGradient(0f, 0f, w * 0.35f, h * 0.55f,
-                new int[]{0x1AFFFFFF, 0x00FFFFFF}, null, Shader.TileMode.CLAMP));
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        for (int i = 0; i < BLOB_COUNT; i++) {
+            float cx = anchors[i][0] * fullW;
+            float cy = anchors[i][1] * fullH;
+            centerX[i] = cx;
+            centerY[i] = cy;
+            paint.setShader(new RadialGradient(cx, cy, radius * spread[i],
+                    colors[i], 0x00FFFFFF, Shader.TileMode.CLAMP));
+            canvas.drawRect(0f, 0f, fullW, fullH, paint);
+        }
+        paint.setShader(null);
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
-        canvas.drawColor(baseColor);
-        float amp = DRIFT_AMPLITUDE * Math.max(getWidth(), getHeight());
-        for (int i = 0; i < BLOB_COUNT; i++) {
-            RadialGradient shader = blobs[i];
-            if (shader == null) {
-                continue;
-            }
-            float dx = (float) Math.sin(progress * 2f * Math.PI + phase[i]) * amp;
-            float dy = (float) Math.cos(progress * 2f * Math.PI * 0.83f + phase[i]) * amp;
-            matrix.setTranslate(centerX[i] + dx, centerY[i] + dy);
-            shader.setLocalMatrix(matrix);
-            paint.setShader(shader);
-            canvas.drawRect(0f, 0f, getWidth(), getHeight(), paint);
+        if (mesh == null) {
+            canvas.drawColor(baseColor);
+            return;
         }
-        paint.setShader(null);
+        float amp = 0.05f * Math.max(getWidth(), getHeight());
+        float dx = (float) Math.sin(progress * 2f * Math.PI) * amp;
+        float dy = (float) Math.cos(progress * 2f * Math.PI * 0.83f) * amp;
+
+        int marginX = Math.round((mesh.getWidth() * 2 - getWidth()) / 2f);
+        int marginY = Math.round((mesh.getHeight() * 2 - getHeight()) / 2f);
+        src.set(0, 0, mesh.getWidth(), mesh.getHeight());
+        dst.set(-marginX + dx, -marginY + dy,
+                -marginX + dx + mesh.getWidth() * 2, -marginY + dy + mesh.getHeight() * 2);
+        canvas.drawBitmap(mesh, src, dst, meshPaint);
         canvas.drawRect(0f, 0f, getWidth(), getHeight(), sheenPaint);
     }
 
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (isInEditMode()) {
+        if (isInEditMode() || drift != null) {
             return;
         }
         drift = ValueAnimator.ofFloat(0f, 1f);
@@ -106,8 +132,15 @@ public final class MeshBackdropView extends View {
         drift.setRepeatCount(ValueAnimator.INFINITE);
         drift.setInterpolator(new LinearInterpolator());
         drift.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            private long last;
+
             @Override
             public void onAnimationUpdate(ValueAnimator animation) {
+                long now = animation.getCurrentPlayTime();
+                if (now - last < FRAME_INTERVAL_MS) {
+                    return; // throttle: a 26 s drift does not need 120 fps
+                }
+                last = now;
                 progress = (float) animation.getAnimatedValue();
                 invalidate();
             }
@@ -121,6 +154,14 @@ public final class MeshBackdropView extends View {
             drift.cancel();
             drift = null;
         }
+        recycleMesh();
         super.onDetachedFromWindow();
+    }
+
+    private void recycleMesh() {
+        if (mesh != null && !mesh.isRecycled()) {
+            mesh.recycle();
+        }
+        mesh = null;
     }
 }

@@ -36,4 +36,20 @@
     <string name="about_title">关于</string>
     <string name="about_body">版本 %1$s · 站点 %2$d 个
 零权限、无网络、无统计；站点目录在 assets/sites.json，欢迎 PR。</string>
+
+    <string name="menu_favorite">收藏（置顶）</string>
+    <string name="menu_unfavorite">取消收藏</string>
+    <string name="menu_pick_target">选择目标…</string>
+    <string name="menu_copy_link">复制链接</string>
+    <string name="toast_copied">链接已复制</string>
+    <string name="toast_no_link">没有可复制的链接</string>
+
+    <string name="share_title">站点口令</string>
+    <string name="share_hint">把站点配置导出成一段口令，发给同学后在设置里粘贴导入。纯文本、不上传、不联网。</string>
+    <string name="share_export">导出口令</string>
+    <string name="share_import">导入口令</string>
+    <string name="share_exported">已复制：%1$d 个站点</string>
+    <string name="share_imported">已导入 %1$d 个站点（当前共 %2$d 个）</string>
+    <string name="share_invalid">剪贴板里没有有效的站点口令</string>
+    <string name="share_current">当前共 %1$d 个站点，其中 %2$d 个来自导入</string>
 </resources>

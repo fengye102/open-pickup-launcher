@@ -66,3 +66,9 @@ open(site, mode):
 - `Router` 无静态状态、返回值自带结果，便于 JVM 单测（mock `Context`）；
 - `SiteCatalog.parseQuietly` 可脱离 Android 直接对 JSON 字符串单测；
 - 「环境自检」把路由决策可视化，等价于一次真机集成测试。
+
+## 玻璃背景的性能取舍
+
+径向渐变每帧重新着色在 120 Hz 屏上是纯浪费：`MeshBackdropView` 在 `onSizeChanged` 时把
+4 团柔光一次性光栅化进半分辨率位图，动画阶段只做 bitmap 平移（1.18× 出血避免露边），
+并把回调节流到 ~15 fps。代价是启动时一次 `drawBitmap` 开销，收益是每帧只有一次贴图。
