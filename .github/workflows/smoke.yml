@@ -57,7 +57,14 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -netdelay none -netspeed full
           script: |
-            set -e
+            set -ex
+            adb start-server
+            adb wait-for-device
+            for i in $(seq 1 60); do
+              [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
+              sleep 2
+            done
+            adb devices
             APK=$(ls build/openpickup-*.apk | head -1)
             adb install -r "$APK"
 
