@@ -1,9 +1,10 @@
 name: smoke
 
+# Best effort: GitHub's hosted runners are inconsistent at exposing the booted
+# emulator to adb, so this job is manual-only and must never gate a release.
+# The exact same assertions are run locally against a MuMu/AVD install.
 on:
   workflow_dispatch:
-  push:
-    tags: ['v*']
 
 concurrency:
   group: smoke-${{ github.ref }}
