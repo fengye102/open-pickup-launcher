@@ -1,0 +1,70 @@
+name: smoke
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install platform + build-tools
+        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.1" > /dev/null
+
+      - name: Build APK
+        run: python3 scripts/build.py --sdk "$ANDROID_SDK_ROOT" --version-name 0.0.0-smoke --version-code 1
+
+      - name: Pillow for the pixel check
+        run: python3 -m pip install --quiet pillow
+
+      - name: Boot emulator and run the smoke test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: default
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -netdelay none -netspeed full
+          script: |
+            set -e
+            APK=$(ls build/openpickup-*.apk | head -1)
+            adb install -r "$APK"
+
+            # 1. the app must render its catalog
+            adb shell am start -W -n io.github.openpickup/.HomeActivity
+            sleep 3
+            adb shell uiautomator dump /sdcard/ui.xml
+            adb shell cat /sdcard/ui.xml > ui.xml
+            grep -q "菜鸟驿站" ui.xml
+            grep -q "取件码" ui.xml
+            echo "catalog rendered: $(grep -o 'text="' ui.xml | wc -l) text nodes"
+
+            # 2. the automation entry point must route (deep link -> app -> browser)
+            adb logcat -c
+            adb shell am start -a io.github.openpickup.action.OPEN --es site taobao               -n io.github.openpickup/.HomeActivity
+            sleep 3
+            adb logcat -d -s OpenPickup:I | grep -q "deep link\|web opened\|host app"
+
+            # 3. the glass material must look like glass, not a flat card
+            adb shell am force-stop io.github.openpickup
+            adb shell am start -W -n io.github.openpickup/.HomeActivity
+            sleep 3
+            adb exec-out screencap -p > shot.png
+            python3 scripts/check-visuals.py shot.png --card 760,380,1240,420 --backdrop 20,20,260,140

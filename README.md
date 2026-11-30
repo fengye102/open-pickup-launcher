@@ -1,4 +1,9 @@
 <p align="center">
+  <a href="https://github.com/fengye102/open-pickup-launcher/actions/workflows/build.yml"><img alt="build" src="https://github.com/fengye102/open-pickup-launcher/actions/workflows/build.yml/badge.svg"></a>
+  <a href="https://github.com/fengye102/open-pickup-launcher/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/fengye102/open-pickup-launcher"></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
+<p align="center">
   <b>取件助手 / OpenPickup</b><br>
   一步打开各家快递取件码 · 零权限 · 不联网 · MIT
 </p>
@@ -126,6 +131,26 @@ docs/                      # 设计与构建说明
 - 站点的深链属于各厂商私有 scheme，随时可能变更；改 `sites.json` 即可修，不需要发新版代码逻辑。
 - 部分厂商的取件码页面需要登录态，本应用不参与登录，只负责「跳到正确的地方」。
 - `HomeActivity` 为了支持自动化而 `exported`，站点 id 有白名单校验；若你不需要自动化，可自行加签名级权限。
+
+## 发版
+
+CI 是唯一的发版通道（[`.github/workflows/build.yml`](.github/workflows/build.yml)）：
+
+```bash
+git tag v1.4.0 && git push origin v1.4.0   # 构建 + 校验签名 + 自动创建 Release 并挂 APK
+```
+
+- `push` / PR：只构建并上传 artifact，用于验证可编译；
+- `tag v*`：额外跑 `apksigner verify` 并调用 `gh release create`（或已存在时 `upload --clobber`）；
+- 想要升级时不换签名，把 keystore 塞进仓库 secret（只需要一次）：
+
+  ```bash
+  base64 -w0 .keys/openpickup-debug.keystore | gh secret set KEYSTORE_B64
+  ```
+
+  没配的话 CI 会临时生成一把钥匙，各次发行签名不同，`install -r` 覆盖升级会失败。
+
+硬件在环的冒烟测试见 [`.github/workflows/smoke.yml`](.github/workflows/smoke.yml)：起 API 35 模拟器 → 安装 → 断言站点目录渲染 → 断言自动化入口会路由 → 用 `check-visuals.py` 验收玻璃材质。
 
 ## 致谢
 
