@@ -1,0 +1,21 @@
+# build outputs
+build/
+*.apk
+*.aab
+*.idsig
+*.keystore
+!scripts/debug.keystore.example
+
+# local toolchain
+local.properties
+.sdk/
+gen/
+obj/
+dex/
+compiled/
+
+# IDE
+.idea/
+*.iml
+.gradle/
+.DS_Store

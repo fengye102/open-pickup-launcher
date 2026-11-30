@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">取件助手</string>
+    <string name="app_subtitle">开源 · 零权限 · 不联网</string>
+    <string name="title_settings">设置</string>
+    <string name="widget_label">取件助手</string>
+
+    <string name="group_pickup">取件码</string>
+    <string name="group_pending">待取快递</string>
+
+    <string name="action_settings">设置</string>
+    <string name="action_self_check">环境自检</string>
+
+    <string name="mode_auto">自动：深链 → App → 浏览器</string>
+    <string name="mode_deep_link_only">仅深链：不打开 App / 浏览器</string>
+    <string name="mode_browser_only">仅浏览器：跳过 App</string>
+    <string name="mode_banner">当前策略：%1$s（长按条目可手动选择目标）</string>
+    <string name="mode_group_title">打开策略</string>
+    <string name="mode_auto_hint">优先直达取件码页面，失败时打开 App，再失败用浏览器。</string>
+    <string name="mode_deep_link_only_hint">只尝试深链，失败了什么都不做，最安静。</string>
+    <string name="mode_browser_only_hint">不唤起 App，直接用浏览器打开网页版。</string>
+
+    <string name="target_deep_link">深链 %1$s</string>
+    <string name="target_web">浏览器 %1$s</string>
+    <string name="picker_title">%1$s · 选择目标</string>
+
+    <string name="toast_unknown_site">未知站点：%1$s</string>
+    <string name="toast_nothing_opens">暂时无法打开%1$s</string>
+    <string name="toast_nothing_opens_generic">这台设备上没有处理该链接的应用</string>
+
+    <string name="self_check_title">环境自检</string>
+    <string name="self_check_summary">可直接打开取件码的站点：%1$d/%2$d</string>
+    <string name="state_yes">是</string>
+    <string name="state_no">否</string>
+
+    <string name="about_title">关于</string>
+    <string name="about_body">版本 %1$s · 站点 %2$d 个
+零权限、无网络、无统计；站点目录在 assets/sites.json，欢迎 PR。</string>
+</resources>

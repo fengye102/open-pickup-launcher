@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pickup Hub</string>
+    <string name="app_subtitle">Open source · no permissions · offline</string>
+    <string name="title_settings">Settings</string>
+    <string name="widget_label">Pickup Hub</string>
+
+    <string name="group_pickup">Pickup codes</string>
+    <string name="group_pending">Pending parcels</string>
+
+    <string name="action_settings">Settings</string>
+    <string name="action_self_check">Self check</string>
+
+    <string name="mode_auto">Auto: deep link, app, browser</string>
+    <string name="mode_deep_link_only">Deep link only</string>
+    <string name="mode_browser_only">Browser only</string>
+    <string name="mode_banner">Strategy: %1$s (long press a row to pick a target)</string>
+    <string name="mode_group_title">Opening strategy</string>
+    <string name="mode_auto_hint">Deep link first, then the app, then the browser.</string>
+    <string name="mode_deep_link_only_hint">Only deep links; silently give up otherwise.</string>
+    <string name="mode_browser_only_hint">Never launch the app, always use the web page.</string>
+
+    <string name="target_deep_link">Deep link %1$s</string>
+    <string name="target_web">Browser %1$s</string>
+    <string name="picker_title">%1$s · pick a target</string>
+
+    <string name="toast_unknown_site">Unknown site: %1$s</string>
+    <string name="toast_nothing_opens">Cannot open %1$s right now</string>
+    <string name="toast_nothing_opens_generic">No app on this device handles that link</string>
+
+    <string name="self_check_title">Self check</string>
+    <string name="self_check_summary">Sites ready to open a code: %1$d/%2$d</string>
+    <string name="state_yes">yes</string>
+    <string name="state_no">no</string>
+
+    <string name="about_title">About</string>
+    <string name="about_body">Version %1$s · %2$d sites
+No permissions, no network, no telemetry. Catalog lives in assets/sites.json.</string>
+</resources>

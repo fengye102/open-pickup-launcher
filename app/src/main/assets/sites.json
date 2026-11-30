@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "note": "Community catalog: adding a site = adding one object. deepLinks are tried top-down; web is the browser fallback.",
+  "sites": [
+    {
+      "id": "cainiao",
+      "group": "pickup",
+      "label": "菜鸟驿站",
+      "hint": "取件身份码",
+      "monogram": "菜",
+      "color": "#1F7AFF",
+      "package": "com.cainiao.wireless",
+      "deepLinks": [
+        "cainiao://desktop/station_code"
+      ],
+      "web": "https://market.m.taobao.com/app/cn-yz/multi-activity/authCode.html?bizEntry=ALIPAY_GUOGUO",
+      "openAppOnDeepLinkMiss": true
+    },
+    {
+      "id": "taobao",
+      "group": "pickup",
+      "label": "淘宝",
+      "hint": "取件码页面",
+      "monogram": "淘",
+      "color": "#FF5000",
+      "package": "com.taobao.taobao",
+      "deepLinks": [
+        "taobao://m.taobao.com/tbopen/index.html?h5Url=https%3A%2F%2Fpages-fast.m.taobao.com%2Fwow%2Fz%2Funiapp%2F1011717%2Flast-mile-fe%2Fend-collect-platform%2Fidentity-code%3Fx-ssr%3Dtrue",
+        "tbopen://m.taobao.com/tbopen/index.html?h5Url=https%3A%2F%2Fpages-fast.m.taobao.com%2Fwow%2Fz%2Funiapp%2F1011717%2Flast-mile-fe%2Fend-collect-platform%2Fidentity-code%3Fx-ssr%3Dtrue"
+      ],
+      "web": "https://pages-fast.m.taobao.com/wow/z/uniapp/1011717/last-mile-fe/end-collect-platform/identity-code?x-ssr=true",
+      "openAppOnDeepLinkMiss": true
+    },
+    {
+      "id": "pinduoduo",
+      "group": "pickup",
+      "label": "拼多多",
+      "hint": "买菜取件身份码",
+      "monogram": "拼",
+      "color": "#E22E1F",
+      "package": "com.xunmeng.pinduoduo",
+      "deepLinks": [
+        "pinduoduo://com.xunmeng.pinduoduo/mdkd/package?tab=ID_CODE&entry_source=11&refer_page_name=login&refer_page_sn=10169",
+        "pinduoduo://com.xunmeng.pinduoduo/mdkd/package?tab=ID_CODE&entry_source=11",
+        "pinduoduo://com.xunmeng.pinduoduo/mdkd/package"
+      ],
+      "web": "https://m.pinduoduo.net/mdkd/package?entry_source=18&extra_params=from_wx_jump%3D1&p_channel=0",
+      "openAppOnDeepLinkMiss": true
+    },
+    {
+      "id": "jd",
+      "group": "pickup",
+      "label": "京东",
+      "hint": "我的订单",
+      "monogram": "京",
+      "color": "#E1251B",
+      "package": "com.jingdong.app.mall",
+      "deepLinks": [
+        "openjd://virtual?params=%7B%22category%22%3A%22jump%22%2C%22des%22%3A%22orderlist%22%7D"
+      ],
+      "web": "https://order.jd.com/center/list.action",
+      "openAppOnDeepLinkMiss": true
+    },
+    {
+      "id": "xhs",
+      "group": "pickup",
+      "label": "小红书",
+      "hint": "待取快递",
+      "monogram": "红",
+      "color": "#FF2442",
+      "package": "com.xingin.xhs",
+      "deepLinks": [
+        "xhsdiscover://"
+      ],
+      "web": "https://www.xiaohongshu.com/",
+      "openAppOnDeepLinkMiss": true
+    },
+    {
+      "id": "taobao_pending",
+      "group": "pending",
+      "label": "淘宝",
+      "hint": "末端驿站待取列表",
+      "monogram": "淘",
+      "color": "#FF5000",
+      "package": "com.taobao.taobao",
+      "deepLinks": [
+        "taobao://m.taobao.com/tbopen/index.html?h5Url=https%3A%2F%2Fpages-fast.m.taobao.com%2Fwow%2Fz%2Funiapp%2F1100333%2Flast-mile-fe%2Fm-end-school-tab%2Fhome",
+        "tbopen://m.taobao.com/tbopen/index.html?h5Url=https%3A%2F%2Fpages-fast.m.taobao.com%2Fwow%2Fz%2Funiapp%2F1100333%2Flast-mile-fe%2Fm-end-school-tab%2Fhome"
+      ],
+      "web": "https://pages-fast.m.taobao.com/wow/z/uniapp/1100333/last-mile-fe/m-end-school-tab/home",
+      "openAppOnDeepLinkMiss": true
+    },
+    {
+      "id": "pinduoduo_pending",
+      "group": "pending",
+      "label": "拼多多",
+      "hint": "订单待取",
+      "monogram": "拼",
+      "color": "#E22E1F",
+      "package": "com.xunmeng.pinduoduo",
+      "deepLinks": [
+        "pinduoduo://com.xunmeng.pinduoduo/mdkd/package"
+      ],
+      "web": "https://m.pinduoduo.net/mdkd/package?entry_source=18&extra_params=from_wx_jump%3D1&p_channel=0",
+      "openAppOnDeepLinkMiss": true
+    },
+    {
+      "id": "jd_pending",
+      "group": "pending",
+      "label": "京东",
+      "hint": "订单列表",
+      "monogram": "京",
+      "color": "#E1251B",
+      "package": "com.jingdong.app.mall",
+      "deepLinks": [
+        "openjd://virtual?params=%7B%22category%22%3A%22jump%22%2C%22des%22%3A%22orderlist%22%7D"
+      ],
+      "web": "https://order.jd.com/center/list.action",
+      "openAppOnDeepLinkMiss": true
+    }
+  ]
+}
