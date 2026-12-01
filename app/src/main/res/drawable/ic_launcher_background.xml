@@ -10,39 +10,39 @@
         <aapt:attr name="android:fillColor">
             <gradient
                 android:type="linear"
-                android:startX="10"
-                android:startY="4"
-                android:endX="98"
-                android:endY="104"
-                android:startColor="#FF3FA87C"
-                android:centerColor="#FF24624A"
-                android:endColor="#FF0E3A2B" />
+                android:startX="6"
+                android:startY="0"
+                android:endX="102"
+                android:endY="108"
+                android:startColor="#FF6FC0FF"
+                android:centerColor="#FF3D86F0"
+                android:endColor="#FF1B49B8" />
         </aapt:attr>
     </path>
 
-    <!-- light falling from the top-left, like real iOS icons -->
-    <path android:pathData="M54,54m-72,0a72,72 0 1,0 144,0a72,72 0 1,0 -144,0">
+    <!-- cool specular from the top-left -->
+    <path android:pathData="M54,54m-76,0a76,76 0 1,0 152,0a76,76 0 1,0 -152,0">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:type="radial"
-                android:centerX="30"
-                android:centerY="14"
-                android:gradientRadius="74"
-                android:startColor="#59E9FFF4"
-                android:endColor="#00E9FFF4" />
+                android:centerX="26"
+                android:centerY="10"
+                android:gradientRadius="78"
+                android:startColor="#73EAF6FF"
+                android:endColor="#00EAF6FF" />
         </aapt:attr>
     </path>
 
-    <!-- faint cool bounce at the bottom-right -->
-    <path android:pathData="M92,98m-46,0a46,46 0 1,0 92,0a46,46 0 1,0 -92,0">
+    <!-- deeper blue pooling at the bottom-right keeps it from looking flat -->
+    <path android:pathData="M96,102m-50,0a50,50 0 1,0 100,0a50,50 0 1,0 -100,0">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:type="radial"
-                android:centerX="92"
-                android:centerY="98"
-                android:gradientRadius="50"
-                android:startColor="#338CD7FF"
-                android:endColor="#008CD7FF" />
+                android:centerX="96"
+                android:centerY="102"
+                android:gradientRadius="54"
+                android:startColor="#4D0B2A78"
+                android:endColor="#000B2A78" />
         </aapt:attr>
     </path>
 </vector>

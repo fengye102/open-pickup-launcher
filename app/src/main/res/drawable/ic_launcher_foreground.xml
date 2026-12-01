@@ -6,43 +6,46 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- contact shadow, keeps the parcel "sitting" on the plate -->
-    <group android:translateY="3.2">
+    <!-- contact shadow -->
+    <group android:translateY="3">
         <path
-            android:fillColor="#400A2C22"
-            android:pathData="M37,47h34a11,11 0 0,1 11,11v20a11,11 0 0,1 -11,11h-34a11,11 0 0,1 -11,-11v-20a11,11 0 0,1 11,-11z" />
+            android:fillColor="#40001F4D"
+            android:pathData="M33,40h42a7,7 0 0,1 7,7v24a7,7 0 0,1 -7,7h-42a7,7 0 0,1 -7,-7v-24a7,7 0 0,1 7,-7z" />
     </group>
 
-    <!-- parcel body -->
-    <path android:pathData="M37,44h34a11,11 0 0,1 11,11v22a11,11 0 0,1 -11,11h-34a11,11 0 0,1 -11,-11v-22a11,11 0 0,1 11,-11z">
+    <!-- ticket body with two perforation notches (evenOdd removes the circles) -->
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M33,37h42a7,7 0 0,1 7,7v24a7,7 0 0,1 -7,7h-42a7,7 0 0,1 -7,-7v-24a7,7 0 0,1 7,-7z
+                          M26,56m-6.5,0a6.5,6.5 0 1,0 13,0a6.5,6.5 0 1,0 -13,0
+                          M82,56m-6.5,0a6.5,6.5 0 1,0 13,0a6.5,6.5 0 1,0 -13,0">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:type="linear"
                 android:startX="26"
-                android:startY="44"
+                android:startY="37"
                 android:endX="82"
-                android:endY="88"
+                android:endY="75"
                 android:startColor="#FFFFFFFF"
-                android:endColor="#FFE4F1E9" />
+                android:endColor="#FFE3EDFF" />
         </aapt:attr>
     </path>
 
-    <!-- packing tape, a vertical band plus a horizontal one -->
-    <path
-        android:fillColor="#E62B6349"
-        android:pathData="M50,44h8v44h-8z" />
-    <path
-        android:fillColor="#E62B6349"
-        android:pathData="M26,56h56v8h-56z" />
+    <!-- barcode: five bars, deliberately uneven so it reads as a real code -->
+    <path android:fillColor="#FF2B62D9" android:pathData="M38,47h4v18h-4z" />
+    <path android:fillColor="#FF2B62D9" android:pathData="M45,47h2.5v18h-2.5z" />
+    <path android:fillColor="#FF2B62D9" android:pathData="M50,47h5v18h-5z" />
+    <path android:fillColor="#FF2B62D9" android:pathData="M58,47h2.5v18h-2.5z" />
+    <path android:fillColor="#FF2B62D9" android:pathData="M63,47h4v18h-4z" />
 
-    <!-- specular sweep on the top-left corner of the parcel -->
+    <!-- specular wedge on the top-left of the ticket -->
     <path
-        android:fillColor="#66FFFFFF"
-        android:pathData="M37,44h20l-20,22v-11a11,11 0 0,1 11,-11z" />
+        android:fillColor="#59FFFFFF"
+        android:pathData="M33,37h18l-25,25v-18a7,7 0 0,1 7,-7z" />
 
-    <!-- thin light edge -->
+    <!-- hair light along the edge -->
     <path
-        android:pathData="M37,44h34a11,11 0 0,1 11,11v22a11,11 0 0,1 -11,11h-34a11,11 0 0,1 -11,-11v-22a11,11 0 0,1 11,-11z"
-        android:strokeColor="#4DFFFFFF"
-        android:strokeWidth="1.4" />
+        android:pathData="M33,37h42a7,7 0 0,1 7,7v24a7,7 0 0,1 -7,7h-42a7,7 0 0,1 -7,-7v-24a7,7 0 0,1 7,-7z"
+        android:strokeColor="#66FFFFFF"
+        android:strokeWidth="1.2" />
 </vector>
