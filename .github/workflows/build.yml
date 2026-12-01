@@ -90,6 +90,6 @@ jobs:
             gh release upload "$TAG" "$APK" --clobber
           else
             gh release create "$TAG" "$APK" \
-              --title "OpenPickup ${TAG#v}" \
+              --title "校园取件助手 ${TAG#v}" \
               --generate-notes
           fi
