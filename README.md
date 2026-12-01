@@ -36,7 +36,7 @@ adb install -r openpickup-1.4.1.apk
     <td align="center"><img src="docs/screenshots/home-dark.png" width="420"><br><sub>暗色</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/screenshots/settings-share.png" width="420"><br><sub>设置页 · 站点口令</sub></td>
+    <td align="center" colspan="2"><img src="docs/screenshots/settings-share.png" width="420"><br><sub>设置页 · 外观与策略</sub></td>
   </tr>
 </table>
 
