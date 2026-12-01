@@ -55,7 +55,7 @@ open(site, mode):
 ## exported 组件的取舍
 
 `HomeActivity` 需要 `exported=true` 才能被 `adb`/Tasker/快捷方式以显式 intent 拉起（快捷方式 `<extra>` 也依赖它）。
-加固手段：
+安全措施：
 
 1. `Actions.siteIdOf` 只认固定 action，其它 action 一律当普通启动；
 2. 站点 id 必须命中 `SiteCatalog` 白名单，未命中只记日志 + Toast，不执行任何跳转；
