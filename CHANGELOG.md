@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1
+
+- **修复英文系统下界面变英文**：把 `values-en` 移出打包（留档到 `docs/i18n/strings-en.xml`），
+  并声明 `android:localeConfig` 仅 `zh-CN`，现在任何系统语言下界面与图标名都是「校园取件助手」
+- 实测：系统语言 + 应用语言双强制 en-US 时，界面英文串为 0
+
 ## 1.3.1
 
 CI 上线。
