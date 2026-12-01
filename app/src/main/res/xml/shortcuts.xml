@@ -8,8 +8,7 @@
         android:shortcutShortLabel="@string/app_name">
         <intent
             android:action="io.github.openpickup.action.OPEN"
-            android:targetClass="io.github.openpickup.HomeActivity"
-            android:targetPackage="io.github.openpickup">
+            android:targetClass="io.github.openpickup.HomeActivity">
             <extra android:name="site" android:value="cainiao" />
         </intent>
     </shortcut>
@@ -21,8 +20,7 @@
         android:shortcutShortLabel="@string/app_name">
         <intent
             android:action="io.github.openpickup.action.OPEN"
-            android:targetClass="io.github.openpickup.HomeActivity"
-            android:targetPackage="io.github.openpickup">
+            android:targetClass="io.github.openpickup.HomeActivity">
             <extra android:name="site" android:value="taobao" />
         </intent>
     </shortcut>
@@ -34,8 +32,7 @@
         android:shortcutShortLabel="@string/app_name">
         <intent
             android:action="io.github.openpickup.action.OPEN"
-            android:targetClass="io.github.openpickup.HomeActivity"
-            android:targetPackage="io.github.openpickup">
+            android:targetClass="io.github.openpickup.HomeActivity">
             <extra android:name="site" android:value="pinduoduo" />
         </intent>
     </shortcut>

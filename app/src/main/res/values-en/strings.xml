@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Pickup Hub</string>
+    <string name="app_name">Campus Pickup</string>
     <string name="app_subtitle">Open source · no permissions · offline</string>
     <string name="title_settings">Settings</string>
-    <string name="widget_label">Pickup Hub</string>
+    <string name="widget_label">Campus Pickup</string>
 
     <string name="group_pickup">Pickup codes</string>
     <string name="group_pending">Pending parcels</string>

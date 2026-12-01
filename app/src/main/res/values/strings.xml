@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">取件助手</string>
+    <string name="app_name">校园取件助手</string>
     <string name="app_subtitle">开源 · 零权限 · 不联网</string>
     <string name="title_settings">设置</string>
     <string name="widget_label">取件助手</string>
