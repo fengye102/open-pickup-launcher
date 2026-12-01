@@ -52,4 +52,13 @@
     <string name="share_imported">已导入 %1$d 个站点（当前共 %2$d 个）</string>
     <string name="share_invalid">剪贴板里没有有效的站点口令</string>
     <string name="share_current">当前共 %1$d 个站点，其中 %2$d 个来自导入</string>
+
+    <string name="section_appearance">外观</string>
+    <string name="theme_auto">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="backdrop_title">背景</string>
+    <string name="backdrop_aurora">柔光</string>
+    <string name="backdrop_plain">纯色</string>
+    <string name="backdrop_hint">柔光：极光色场 + 柔和高光；纯色：安静的单色渐变。</string>
 </resources>

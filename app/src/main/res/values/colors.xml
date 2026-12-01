@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- backdrop: soft mesh, light. saturated enough to show through the glass -->
-    <color name="mesh_base">#FFE8F0EA</color>
-    <color name="mesh_blob_1">#8C6FD3A4</color>
-    <color name="mesh_blob_2">#7A6FA8FF</color>
-    <color name="mesh_blob_3">#66FFB27A</color>
-    <color name="mesh_blob_4">#669C7BFF</color>
+    <!-- backdrop: soft wash + faint colour fields -->
+    <color name="mesh_base">#FFF4F7F5</color>
+    <color name="mesh_top">#FFF9FCFA</color>
+    <color name="mesh_bottom">#FFE3EBF6</color>
+    <color name="glow_1">#4DA8E6C4</color>
+    <color name="glow_2">#3D8FB8FF</color>
+    <color name="glow_3">#33FFCBA8</color>
 
     <!-- glass material: translucent, never opaque -->
     <color name="glass_fill_top">#8CFFFFFF</color>
@@ -30,6 +31,6 @@
 
     <color name="card">#FFFFFFFF</color>
     <color name="card_stroke">#14000000</color>
-    <color name="bg">#FFE8F0EA</color>
+    <color name="bg">#FFF4F7F5</color>
     <color name="ic_launcher_background">#FF2F6B4F</color>
 </resources>

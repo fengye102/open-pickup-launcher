@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="mesh_base">#FF07090A</color>
-    <color name="mesh_blob_1">#1A2FA97A</color>
-    <color name="mesh_blob_2">#1A3F6FC0</color>
-    <color name="mesh_blob_3">#16508C58</color>
-    <color name="mesh_blob_4">#165A3F9C</color>
+    <color name="mesh_base">#FF0A0D10</color>
+    <color name="mesh_top">#FF0C1116</color>
+    <color name="mesh_bottom">#FF141D27</color>
+    <color name="glow_1">#332A7A5C</color>
+    <color name="glow_2">#332F5A9E</color>
+    <color name="glow_3">#2E7A5A3A</color>
 
     <color name="glass_fill_top">#30FFFFFF</color>
     <color name="glass_fill_mid">#1FFFFFFF</color>
@@ -28,6 +29,6 @@
 
     <color name="card">#FF1A1F1B</color>
     <color name="card_stroke">#22FFFFFF</color>
-    <color name="bg">#FF0A0D0C</color>
+    <color name="bg">#FF0A0D10</color>
     <color name="ic_launcher_background">#FF123D2B</color>
 </resources>

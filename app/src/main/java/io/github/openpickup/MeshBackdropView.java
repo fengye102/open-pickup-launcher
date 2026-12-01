@@ -5,7 +5,6 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.RadialGradient;
 import android.graphics.Rect;
@@ -16,31 +15,29 @@ import android.view.View;
 import android.view.animation.LinearInterpolator;
 
 /**
- * The "liquid glass" backdrop.
+ * Backdrop for the glass surfaces.
  *
- * <p>The radial gradients are rasterised <b>once</b> into an off-screen bitmap
- * at half resolution; the drift animation then only translates that bitmap.
- * Repainting a mesh by re-shading four gradients every frame is what makes
- * glass UIs feel heavy on 120 Hz panels, so we skip it: per frame this view
- * costs one {@code drawBitmap}.
+ * <p>Two styles, both rasterised once into an off-screen bitmap and then only
+ * translated, so a 120 Hz panel pays one {@code drawBitmap} per frame:
+ *
+ * <ul>
+ *   <li>{@code aurora} - a soft vertical wash with three very large, very low
+ *       alpha colour fields, a top light sheen and a corner vignette;</li>
+ *   <li>{@code plain} - the same wash with no colour fields, for people who
+ *       prefer a quiet background.</li>
+ * </ul>
  */
 public final class MeshBackdropView extends View {
 
-    private static final int BLOB_COUNT = 4;
-    /** Extra area rendered around the view so translation never reveals an edge. */
+    private static final int GLOWS = 3;
     private static final float BLEED = 1.18f;
-    private static final long DRIFT_PERIOD_MS = 26000L;
-    private static final long FRAME_INTERVAL_MS = 66L; // ~15 fps is plenty for a slow drift
+    private static final long DRIFT_PERIOD_MS = 30000L;
+    private static final long FRAME_INTERVAL_MS = 66L;
 
     private final Paint meshPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
-    private final Paint sheenPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Matrix transform = new Matrix();
+    private final Paint overlayPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Rect src = new Rect();
     private final RectF dst = new RectF();
-    private final float[] centerX = new float[BLOB_COUNT];
-    private final float[] centerY = new float[BLOB_COUNT];
-    private final float[] phase = {0f, 1.7f, 3.1f, 4.6f};
-    private final float[] spread = {1.15f, 1.00f, 0.88f, 1.05f};
 
     private Bitmap mesh;
     private int baseColor;
@@ -54,6 +51,10 @@ public final class MeshBackdropView extends View {
     public MeshBackdropView(Context context, AttributeSet attrs) {
         super(context, attrs);
         baseColor = context.getResources().getColor(R.color.mesh_base, context.getTheme());
+    }
+
+    private boolean aurora() {
+        return !"plain".equals(Prefs.backdropStyle(getContext()));
     }
 
     @Override
@@ -73,33 +74,44 @@ public final class MeshBackdropView extends View {
         canvas.scale(bmpW / (float) fullW, bmpH / (float) fullH);
         rasterise(canvas, fullW, fullH);
 
-        sheenPaint.setShader(new LinearGradient(0f, 0f, w * 0.42f, h * 0.65f,
-                new int[]{0x1AFFFFFF, 0x00FFFFFF}, null, Shader.TileMode.CLAMP));
+        overlayPaint.setShader(new LinearGradient(0f, 0f, w * 0.45f, h * 0.7f,
+                new int[]{0x14FFFFFF, 0x00FFFFFF}, null, Shader.TileMode.CLAMP));
     }
 
-    /** One-off shading pass; never runs during the drift animation. */
     private void rasterise(Canvas canvas, int fullW, int fullH) {
-        canvas.drawColor(baseColor);
-        float radius = Math.max(fullW, fullH) * 0.85f;
-        int[] colors = {
-                getResources().getColor(R.color.mesh_blob_1, getContext().getTheme()),
-                getResources().getColor(R.color.mesh_blob_2, getContext().getTheme()),
-                getResources().getColor(R.color.mesh_blob_3, getContext().getTheme()),
-                getResources().getColor(R.color.mesh_blob_4, getContext().getTheme())};
-        float[][] anchors = {
-                {0.18f, 0.12f}, {0.92f, 0.28f}, {0.24f, 0.80f}, {0.85f, 0.94f}};
+        // 1. vertical wash: lighter at the top, slightly cooler at the bottom
+        Paint base = new Paint(Paint.ANTI_ALIAS_FLAG);
+        base.setShader(new LinearGradient(0f, 0f, 0f, fullH,
+                new int[]{color(R.color.mesh_top), color(R.color.mesh_bottom)}, null,
+                Shader.TileMode.CLAMP));
+        canvas.drawRect(0f, 0f, fullW, fullH, base);
 
-        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        for (int i = 0; i < BLOB_COUNT; i++) {
-            float cx = anchors[i][0] * fullW;
-            float cy = anchors[i][1] * fullH;
-            centerX[i] = cx;
-            centerY[i] = cy;
-            paint.setShader(new RadialGradient(cx, cy, radius * spread[i],
-                    colors[i], 0x00FFFFFF, Shader.TileMode.CLAMP));
-            canvas.drawRect(0f, 0f, fullW, fullH, paint);
+        if (!aurora()) {
+            return;
         }
-        paint.setShader(null);
+
+        // 2. three huge, faint colour fields instead of four loud blobs
+        int[] glows = {color(R.color.glow_1), color(R.color.glow_2), color(R.color.glow_3)};
+        float[][] anchors = {{0.12f, 0.06f}, {0.96f, 0.34f}, {0.62f, 1.02f}};
+        float radius = Math.max(fullW, fullH) * 1.25f;
+        Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
+        for (int i = 0; i < GLOWS; i++) {
+            glow.setShader(new RadialGradient(anchors[i][0] * fullW, anchors[i][1] * fullH,
+                    radius, glows[i], 0x00000000, Shader.TileMode.CLAMP));
+            canvas.drawRect(0f, 0f, fullW, fullH, glow);
+        }
+
+        // 3. corner vignette keeps the eyes on the content column
+        Paint vignette = new Paint(Paint.ANTI_ALIAS_FLAG);
+        vignette.setShader(new RadialGradient(fullW * 0.5f, fullH * 0.42f,
+                Math.max(fullW, fullH) * 0.95f,
+                new int[]{0x00000000, 0x1A0A1410}, new float[]{0.55f, 1f},
+                Shader.TileMode.CLAMP));
+        canvas.drawRect(0f, 0f, fullW, fullH, vignette);
+    }
+
+    private int color(int id) {
+        return getResources().getColor(id, getContext().getTheme());
     }
 
     @Override
@@ -108,7 +120,7 @@ public final class MeshBackdropView extends View {
             canvas.drawColor(baseColor);
             return;
         }
-        float amp = 0.05f * Math.max(getWidth(), getHeight());
+        float amp = 0.03f * Math.max(getWidth(), getHeight());
         float dx = (float) Math.sin(progress * 2f * Math.PI) * amp;
         float dy = (float) Math.cos(progress * 2f * Math.PI * 0.83f) * amp;
 
@@ -118,7 +130,7 @@ public final class MeshBackdropView extends View {
         dst.set(-marginX + dx, -marginY + dy,
                 -marginX + dx + mesh.getWidth() * 2, -marginY + dy + mesh.getHeight() * 2);
         canvas.drawBitmap(mesh, src, dst, meshPaint);
-        canvas.drawRect(0f, 0f, getWidth(), getHeight(), sheenPaint);
+        canvas.drawRect(0f, 0f, getWidth(), getHeight(), overlayPaint);
     }
 
     @Override
@@ -138,7 +150,7 @@ public final class MeshBackdropView extends View {
             public void onAnimationUpdate(ValueAnimator animation) {
                 long now = animation.getCurrentPlayTime();
                 if (now - last < FRAME_INTERVAL_MS) {
-                    return; // throttle: a 26 s drift does not need 120 fps
+                    return;
                 }
                 last = now;
                 progress = (float) animation.getAnimatedValue();

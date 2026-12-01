@@ -48,34 +48,6 @@
       "openAppOnDeepLinkMiss": true
     },
     {
-      "id": "jd",
-      "group": "pickup",
-      "label": "京东",
-      "hint": "我的订单",
-      "monogram": "京",
-      "color": "#E1251B",
-      "package": "com.jingdong.app.mall",
-      "deepLinks": [
-        "openjd://virtual?params=%7B%22category%22%3A%22jump%22%2C%22des%22%3A%22orderlist%22%7D"
-      ],
-      "web": "https://order.jd.com/center/list.action",
-      "openAppOnDeepLinkMiss": true
-    },
-    {
-      "id": "xhs",
-      "group": "pickup",
-      "label": "小红书",
-      "hint": "待取快递",
-      "monogram": "红",
-      "color": "#FF2442",
-      "package": "com.xingin.xhs",
-      "deepLinks": [
-        "xhsdiscover://"
-      ],
-      "web": "https://www.xiaohongshu.com/",
-      "openAppOnDeepLinkMiss": true
-    },
-    {
       "id": "taobao_pending",
       "group": "pending",
       "label": "淘宝",
@@ -105,10 +77,10 @@
       "openAppOnDeepLinkMiss": true
     },
     {
-      "id": "jd_pending",
+      "id": "jd",
       "group": "pending",
       "label": "京东",
-      "hint": "订单列表",
+      "hint": "我的订单 · 待取包裹",
       "monogram": "京",
       "color": "#E1251B",
       "package": "com.jingdong.app.mall",
@@ -116,6 +88,20 @@
         "openjd://virtual?params=%7B%22category%22%3A%22jump%22%2C%22des%22%3A%22orderlist%22%7D"
       ],
       "web": "https://order.jd.com/center/list.action",
+      "openAppOnDeepLinkMiss": true
+    },
+    {
+      "id": "xhs",
+      "group": "pending",
+      "label": "小红书",
+      "hint": "待取快递",
+      "monogram": "红",
+      "color": "#FF2442",
+      "package": "com.xingin.xhs",
+      "deepLinks": [
+        "xhsdiscover://"
+      ],
+      "web": "https://www.xiaohongshu.com/",
       "openAppOnDeepLinkMiss": true
     }
   ]

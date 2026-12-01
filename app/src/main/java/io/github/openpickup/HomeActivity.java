@@ -36,6 +36,11 @@ public final class HomeActivity extends Activity {
     private LinearLayout list;
 
     @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(AppTheme.wrap(base));
+    }
+
+    @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         catalog = SiteCatalog.get(this);

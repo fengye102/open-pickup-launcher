@@ -10,25 +10,39 @@
         <aapt:attr name="android:fillColor">
             <gradient
                 android:type="linear"
-                android:startX="14"
-                android:startY="0"
-                android:endX="96"
-                android:endY="108"
-                android:startColor="#FF47A277"
-                android:centerColor="#FF2B6B4D"
-                android:endColor="#FF10362A" />
+                android:startX="10"
+                android:startY="4"
+                android:endX="98"
+                android:endY="104"
+                android:startColor="#FF3FA87C"
+                android:centerColor="#FF24624A"
+                android:endColor="#FF0E3A2B" />
         </aapt:attr>
     </path>
 
-    <path android:pathData="M54,54m-70,0a70,70 0 1,0 140,0a70,70 0 1,0 -140,0">
+    <!-- light falling from the top-left, like real iOS icons -->
+    <path android:pathData="M54,54m-72,0a72,72 0 1,0 144,0a72,72 0 1,0 -144,0">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:type="radial"
-                android:centerX="40"
-                android:centerY="18"
-                android:gradientRadius="76"
-                android:startColor="#73E4FFF2"
-                android:endColor="#00E4FFF2" />
+                android:centerX="30"
+                android:centerY="14"
+                android:gradientRadius="74"
+                android:startColor="#59E9FFF4"
+                android:endColor="#00E9FFF4" />
+        </aapt:attr>
+    </path>
+
+    <!-- faint cool bounce at the bottom-right -->
+    <path android:pathData="M92,98m-46,0a46,46 0 1,0 92,0a46,46 0 1,0 -92,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="92"
+                android:centerY="98"
+                android:gradientRadius="50"
+                android:startColor="#338CD7FF"
+                android:endColor="#008CD7FF" />
         </aapt:attr>
     </path>
 </vector>

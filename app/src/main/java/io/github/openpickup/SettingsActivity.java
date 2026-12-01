@@ -1,6 +1,7 @@
 package io.github.openpickup;
 
 import android.app.Activity;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.RadioButton;
@@ -15,10 +16,17 @@ import java.util.List;
 public final class SettingsActivity extends Activity {
 
     @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(AppTheme.wrap(base));
+    }
+
+    @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_settings);
         Ui.applyReadingColumn(findViewById(R.id.scroll));
+
+        setupAppearance();
 
         RadioGroup group = findViewById(R.id.mode_group);
         final RadioButton auto = findViewById(R.id.mode_auto);
@@ -95,6 +103,35 @@ public final class SettingsActivity extends Activity {
         TextView version = findViewById(R.id.build_info);
         version.setText(getString(R.string.about_body, AboutInfo.VERSION_NAME,
                 SiteCatalog.get(this).all().size()));
+    }
+
+    /** Appearance: light/dark override plus the backdrop style. */
+    private void setupAppearance() {
+        RadioGroup themeGroup = findViewById(R.id.theme_group);
+        String theme = Prefs.themeMode(this);
+        ((RadioButton) findViewById(AppTheme.LIGHT.equals(theme) ? R.id.theme_light
+                : AppTheme.DARK.equals(theme) ? R.id.theme_dark : R.id.theme_auto)).setChecked(true);
+        themeGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                String mode = checkedId == R.id.theme_light ? AppTheme.LIGHT
+                        : checkedId == R.id.theme_dark ? AppTheme.DARK : AppTheme.AUTO;
+                Prefs.setThemeMode(SettingsActivity.this, mode);
+                recreate();
+            }
+        });
+
+        RadioGroup backdropGroup = findViewById(R.id.backdrop_group);
+        boolean aurora = !"plain".equals(Prefs.backdropStyle(this));
+        ((RadioButton) findViewById(aurora ? R.id.backdrop_aurora : R.id.backdrop_plain)).setChecked(true);
+        backdropGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                Prefs.setBackdropStyle(SettingsActivity.this,
+                        checkedId == R.id.backdrop_plain ? "plain" : "aurora");
+                recreate();
+            }
+        });
     }
 
     private void refreshShareStatus(TextView status) {

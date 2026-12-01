@@ -42,8 +42,9 @@ adb install -r openpickup-1.4.1.apk
 
 ## 核心功能
 
-- **一键直达取件码**：菜鸟身份码、淘宝取件码、拼多多身份码、京东订单、小红书待取，五个平台一屏收齐。
+- **一键直达**：取件码（菜鸟身份码 / 淘宝取件码 / 拼多多身份码）与待取快递（淘宝末端驿站、拼多多订单、京东订单、小红书待取）分两组呈现。
 - **三级降级路由**：先试深链（带包名限定）→ 打不开就唤起官方 App → 再不行用浏览器打开网页版，全程先 `resolveActivity` 再 `startActivity`，不会抛 `ActivityNotFoundException`。
+- **外观可调**：设置页「外观」卡片可选 跟随系统 / 浅色 / 深色，背景可选 柔光（极光色场）或 纯色（安静渐变），切换即时生效。
 - **收藏置顶**：长按任意条目收藏，置顶到分组最前并显示 ★。
 - **长按菜单**：收藏 / 选择目标（手动指定某条深链或网页）/ 复制链接。
 - **站点口令**：设置页把站点配置导出成一段 `OPC1:<crc32>:<base64>` 文本口令，发给同学后对方粘贴即可导入，纯剪贴板传递、不上传任何服务器。
@@ -75,7 +76,7 @@ adb shell am start -a io.github.openpickup.action.OPEN --es site taobao \
       -n io.github.openpickup/.HomeActivity
 ```
 
-`site` 取值：`cainiao` `taobao` `pinduoduo` `jd` `xhs` `taobao_pending` `pinduoduo_pending` `jd_pending`。
+`site` 取值：`cainiao` `taobao` `pinduoduo` `taobao_pending` `pinduoduo_pending` `jd` `xhs`。
 
 ## 本地构建
 

@@ -13,6 +13,8 @@ public final class Prefs {
     private static final String KEY_MODE = "route_mode";
     private static final String KEY_FAVORITES = "favorites";
     private static final String KEY_IMPORTED = "imported_sites";
+    private static final String KEY_THEME = "theme_mode";
+    private static final String KEY_BACKDROP = "backdrop_style";
 
     private Prefs() {
     }
@@ -46,6 +48,24 @@ public final class Prefs {
             next.add(siteId);
         }
         sp(context).edit().putStringSet(KEY_FAVORITES, next).apply();
+    }
+
+    /** "auto" | "light" | "dark" */
+    public static String themeMode(Context context) {
+        return sp(context).getString(KEY_THEME, "auto");
+    }
+
+    public static void setThemeMode(Context context, String mode) {
+        sp(context).edit().putString(KEY_THEME, mode).apply();
+    }
+
+    /** "aurora" (soft glows) | "plain" (flat, near-black/white) */
+    public static String backdropStyle(Context context) {
+        return sp(context).getString(KEY_BACKDROP, "aurora");
+    }
+
+    public static void setBackdropStyle(Context context, String style) {
+        sp(context).edit().putString(KEY_BACKDROP, style).apply();
     }
 
     /** Catalog entries imported from a shared token; they live on top of the asset catalog. */

@@ -6,37 +6,43 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- specular arc, the liquid-glass glint -->
-    <path
-        android:pathData="M18,34a44,44 0 0,1 72,0"
-        android:strokeColor="#40FFFFFF"
-        android:strokeWidth="3"
-        android:strokeLineCap="round" />
+    <!-- contact shadow, keeps the parcel "sitting" on the plate -->
+    <group android:translateY="3.2">
+        <path
+            android:fillColor="#400A2C22"
+            android:pathData="M37,47h34a11,11 0 0,1 11,11v20a11,11 0 0,1 -11,11h-34a11,11 0 0,1 -11,-11v-20a11,11 0 0,1 11,-11z" />
+    </group>
 
-    <!-- bag body -->
-    <path android:pathData="M34,50h40a4,4 0 0,1 3.9,4.8l-4.2,22.4a6,6 0 0,1 -5.9,4.8h-27.6a6,6 0 0,1 -5.9,-4.8l-4.2,-22.4a4,4 0 0,1 3.9,-4.8z">
+    <!-- parcel body -->
+    <path android:pathData="M37,44h34a11,11 0 0,1 11,11v22a11,11 0 0,1 -11,11h-34a11,11 0 0,1 -11,-11v-22a11,11 0 0,1 11,-11z">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:type="linear"
-                android:startX="34"
-                android:startY="50"
-                android:endX="74"
-                android:endY="82"
+                android:startX="26"
+                android:startY="44"
+                android:endX="82"
+                android:endY="88"
                 android:startColor="#FFFFFFFF"
-                android:endColor="#D9FFFFFF" />
+                android:endColor="#FFE4F1E9" />
         </aapt:attr>
     </path>
 
-    <!-- handle -->
+    <!-- packing tape, a vertical band plus a horizontal one -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M46,50v-5a8,8 0 0,1 16,0v5h-5.4v-5a2.6,2.6 0 0,0 -5.2,0v5z" />
+        android:fillColor="#E62B6349"
+        android:pathData="M50,44h8v44h-8z" />
+    <path
+        android:fillColor="#E62B6349"
+        android:pathData="M26,56h56v8h-56z" />
 
-    <!-- pickup mark inside the bag -->
+    <!-- specular sweep on the top-left corner of the parcel -->
     <path
-        android:fillColor="#FF2B6B4D"
-        android:pathData="M51,62h6v14h-6z" />
+        android:fillColor="#66FFFFFF"
+        android:pathData="M37,44h20l-20,22v-11a11,11 0 0,1 11,-11z" />
+
+    <!-- thin light edge -->
     <path
-        android:fillColor="#FF2B6B4D"
-        android:pathData="M50.4,66.6h7.2v5h-7.2z" />
+        android:pathData="M37,44h34a11,11 0 0,1 11,11v22a11,11 0 0,1 -11,11h-34a11,11 0 0,1 -11,-11v-22a11,11 0 0,1 11,-11z"
+        android:strokeColor="#4DFFFFFF"
+        android:strokeWidth="1.4" />
 </vector>
