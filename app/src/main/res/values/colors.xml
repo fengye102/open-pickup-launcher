@@ -4,9 +4,9 @@
     <color name="mesh_base">#FFF4F7F5</color>
     <color name="mesh_top">#FFF9FCFA</color>
     <color name="mesh_bottom">#FFE3EBF6</color>
-    <color name="glow_1">#4DA8E6C4</color>
-    <color name="glow_2">#3D8FB8FF</color>
-    <color name="glow_3">#33FFCBA8</color>
+    <color name="glow_1">#4D8FD8FF</color>
+    <color name="glow_2">#3D9FB4FF</color>
+    <color name="glow_3">#33B9A6FF</color>
 
     <!-- glass material: translucent, never opaque -->
     <color name="glass_fill_top">#8CFFFFFF</color>
@@ -25,12 +25,12 @@
     <color name="text_tertiary">#FF6E7A72</color>
     <color name="text_on_accent">#FFFFFFFF</color>
 
-    <color name="accent">#FF2F6B4F</color>
-    <color name="accent_soft">#332F6B4F</color>
-    <color name="ripple">#332F6B4F</color>
+    <color name="accent">#FF2B62D9</color>
+    <color name="accent_soft">#332B62D9</color>
+    <color name="ripple">#332B62D9</color>
 
     <color name="card">#FFFFFFFF</color>
     <color name="card_stroke">#14000000</color>
     <color name="bg">#FFF4F7F5</color>
-    <color name="ic_launcher_background">#FF2F6B4F</color>
+    <color name="ic_launcher_background">#FF2B62D9</color>
 </resources>

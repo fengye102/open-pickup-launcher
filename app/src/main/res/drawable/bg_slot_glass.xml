@@ -5,7 +5,7 @@
             <corners android:radius="16dp" />
             <gradient
                 android:angle="270"
-                android:endColor="#D92F6B4F"
+                android:endColor="#D92B62D9"
                 android:startColor="#F2FFFFFF"
                 android:type="linear" />
             <stroke

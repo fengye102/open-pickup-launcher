@@ -24,7 +24,7 @@
 | `glass_fill_bottom` | `#14FFFFFF` | `#14FFFFFF` | 卡片底部（更透） |
 | `glass_stroke` | `#B8FFFFFF` | `#4DFFFFFF` | 1dp 边缘 |
 | `glass_specular` | `#FFFFFFFF` | `#8CFFFFFF` | 顶部高光 |
-| `accent` | `#2F6B4F` | `#6FD3A4` | 强调色 |
+| `accent` | `#2B62D9` | `#6FA8FF` | 强调色（与图标同色系） |
 
 ## 交互
 
